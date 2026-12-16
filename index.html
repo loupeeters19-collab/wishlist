@@ -144,6 +144,7 @@ const I=[
 {c:"home",sq:"pencase",n:"Bendy pen case / Luddite",shop:"Bungu Store",p:25,pl:"€25",orig:"¥4,400",d:"Pen case in Japanese denim or canvas that opens flat into a pen tray.",u:"https://bungu.store/products/bendy-pen-case-luddite?variant=45301056766052"},
 {c:"clothes",sq:"hoodie",n:"Knit hoodie",shop:"Zara",p:39.95,pl:"€39.95",note:"Size M",d:"Zip-up knit hoodie with a drawstring hood.",u:"https://www.zara.com/be/en/knit-hoodie-p02142117.html?v1=597908268"},
 {c:"clothes",sq:"robe",n:"Butterfly Stripe Bathrobe",shop:"Dusen Dusen",p:102,pl:"€102",orig:"$118",note:"Size M or L",d:"A plush cotton terry bathrobe with bright stripes, a shawl collar, patch pockets and a tie belt. Made in Portugal.",u:"https://www.dusendusen.com/products/butterfly-stripe-bathrobe"},
+{c:"clothes",sq:"gloves",n:"Quality gloves",shop:"Your pick",p:0,pl:"",np:1,note:"Leather, wool or a combination",d:"Good-quality gloves. Leather, wool or a mix of both is all fine, as long as they are well made.",u:""},
 {c:"clothes",sq:"dress1",n:"Embroidered cotton nightdress",shop:"Zara",p:49.99,pl:"€49.99",d:"Midi cotton nightdress with embroidery along the neckline and straps.",u:"https://www.zara.com/be/en/embroidered-cotton-nightdress-p44192121.html?v1=550303506"},
 {c:"clothes",sq:"dress2",n:"Embroidered cotton nightdress",shop:"Zara",p:49.99,pl:"€49.99",d:"Mid-length cotton nightdress with a lace-edged square neckline and floral embroidery.",u:"https://www.zara.com/be/en/embroidered-cotton-nightdress-p44122121.html?v1=547646335"},
 {c:"clothes",sq:"dress3",n:"Strappy nightdress with lace and pintucks",shop:"Zara",p:59.99,pl:"€59.99",d:"Cotton nightdress with lace and pintucks at the top.",u:"https://www.zara.com/be/en/strappy-nightdress-with-lace-and-pintucks-p42513121.html?v1=545413377"},
@@ -167,14 +168,14 @@ let cat="all",tier="any",act=-1;
 const $=(s)=>document.querySelector(s);
 const esc=(s)=>String(s).replace(/[&<>"]/g,(m)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const tierOf=(t)=>TIERS.find((x)=>x[0]===t);
-const inTier=(it)=>{const t=tierOf(tier);return it.wild||(it.p>=t[2]&&it.p<t[3])};
+const inTier=(it)=>{const t=tierOf(tier);return it.wild||it.np||(it.p>=t[2]&&it.p<t[3])};
 const real=I.filter((i)=>!i.wild);
 
 const src=(it)=>it.c==="books"?`img/${it.img}.webp`:`sq/${it.sq}.jpg`;
 const has=(it)=>it.img||it.sq;
 const pic=(it)=>has(it)?`<img src="${src(it)}" alt="${esc(it.n)}"${it.c==="books"?' class="cover"':''} loading="lazy">`:`<span class="ph">photo coming</span>`;
 const sub=(it)=>[it.shop,it.by,it.note].filter(Boolean).map(esc).join(" · ");
-const capt=(it,i)=>`<div class="top"><h3>${esc(it.n)}</h3><span class="price">${it.pl||"your pick"}</span></div><span class="sub">${sub(it)}</span><button class="more" data-i="${i}">more info</button>`;
+const capt=(it,i)=>`<div class="top"><h3>${esc(it.n)}</h3><span class="price">${it.np?"":(it.pl||"your pick")}</span></div><span class="sub">${sub(it)}</span><button class="more" data-i="${i}">more info</button>`;
 const drawBar=()=>{
 $("#cats").innerHTML=CATS.map(([k,l])=>`<button aria-pressed="${k===cat}" data-k="${k}">${l}<sup>${real.filter((i)=>k==="all"||i.c===k).length}</sup></button>`).join('');
 const pool=real.filter((i)=>cat==="all"||i.c===cat);
